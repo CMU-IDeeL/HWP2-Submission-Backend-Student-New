@@ -1,6 +1,10 @@
 {
-    "param_limit": 20000000000,
-    "main_competition_name": "hw-1-p-2-fall-2026-student-competition",
-    "slack_competition_name": "hw-1-p-2-fall-2026-slack-competition",
+    "param_limit": 20000000,
+    "main_competition_name": "hw-1-p-2-spring-2027-student-competition",
+    "slack_competition_name": "hw-1-p-2-spring-2027-slack-competition",
+    "max_wandb_runs": 10,
+    "wandb_tracking_tag": "HW1P2",
+    "kaggle_score_mode": "max",
+    "required_evidence_archive": null,
     "submission_zip": "HW1P2_final_submission.zip"
 }

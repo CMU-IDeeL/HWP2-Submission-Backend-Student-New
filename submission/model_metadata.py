@@ -110,7 +110,7 @@ def build_model_metadata(model: nn.Module | nnx.Module, param_limit: int) -> Dic
             "👉 Expected a torch.nn.Module or flax.nnx.Module instance."
         )
 
-    if total_params >= param_limit:
+    if total_params > param_limit:
         raise ModelMetadataError(
             f"Model has {total_params:,} total parameters, "
             f"exceeding the limit of {param_limit:,}."
