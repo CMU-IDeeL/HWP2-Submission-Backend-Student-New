@@ -2,6 +2,14 @@
 
 The submission backend creates your final assignment ZIP. It collects your model information, Kaggle results, and associated W&B experiments, then packages them with your notebook and required files for grading.
 
+## Required packages
+
+```text
+kaggle==1.8.0
+kagglehub==1.0.4
+wandb==0.23.1
+```
+
 ## How to use it
 
 1. Follow the provided notebook to train your model and generate predictions.
@@ -13,9 +21,10 @@ The backend automatically selects up to 10 distinct W&B runs based on your Kaggl
 
 ```python
 KAGGLE_WANDB_RUN_OVERRIDE = None
-MODEL = trainer.model
 FINAL_WANDB_RUNS_OVERRIDE = []
 ```
+
+Keep the `MODEL` assignment provided in your assignment notebook; it should refer to the model used for your best Kaggle submission.
 
 If you use a different model or manually load weights, follow the corresponding instructions in the notebook. The override fields are optional for the normal workflow.
 
