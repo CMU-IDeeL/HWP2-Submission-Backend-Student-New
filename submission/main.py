@@ -110,7 +110,7 @@ def create_submission_zip(cfg: SubmissionConfig, backend_cfg: BackendConfig) -> 
     except Exception as exc:
         raise SubmissionError(
             "Failed to extract model metadata.\n"
-            "👉 Ensure your model is a valid torch.nn.Module."
+            f"{exc}"
         ) from exc
 
     _banner("EXPORTING KAGGLE METADATA")
@@ -128,12 +128,7 @@ def create_submission_zip(cfg: SubmissionConfig, backend_cfg: BackendConfig) -> 
     except Exception as exc:
         raise SubmissionError(
             "Failed to export Kaggle metadata.\n"
-            f"{exc}\n"
-            "👉 Common issues:\n"
-            "   • Invalid Kaggle API key\n"
-            "   • Incorrect Kaggle username\n"
-            "   • Username not registered for the competition\n"
-            "   • No valid submissions"
+            f"{exc}"
         ) from exc
 
     _banner("SELECTING W&B RUNS")

@@ -132,8 +132,10 @@ def build_model_metadata(model: nn.Module | nnx.Module, param_limit: int) -> Dic
     }
 
     log.info(
-        "Model metadata built: %d trainable parameters",
-        metadata["model"]["trainable_parameters"],
+        "Model metadata built: %d total parameters (%d trainable; limit %d)",
+        total_params,
+        trainable_count,
+        param_limit,
     )
 
     return metadata

@@ -22,7 +22,7 @@ class BackendConfig:
     param_limit: int = field(
         default=0,
         metadata={
-            "description": "Maximum number of allowable trainable parameters in the model"
+            "description": "Maximum allowed total parameter count; models at the limit are accepted"
         }
     )
 
@@ -99,7 +99,7 @@ class BackendConfig:
             ValueError: if param_limit is not a positive integer or zero
             ValueError: if main_competition_name is empty
             ValueError: if slack_competition_name is empty
-            ValueError: if wandb_top_n is not positive
+            ValueError: if max_wandb_runs is not positive
         """ 
         if self.param_limit <= 0:
             raise ValueError("param_limit must be a non-zero positive integer")

@@ -5,5 +5,7 @@
     "submission_zip": "HW3P2_final_submission.zip",
     "max_wandb_runs": 10,
     "wandb_tracking_tag": "HW3P2",
-    "kaggle_score_mode": "min"
+    "kaggle_score_mode": "min",
+    "required_evidence_archive": null,
+    "submission_zip": "HW3P2_final_submission.zip"
 }

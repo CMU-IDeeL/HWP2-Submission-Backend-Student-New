@@ -55,18 +55,23 @@ def _validate_authenticated_username(expected_username: str, api_key: str) -> st
     try:
         from kagglehub import whoami
         from kagglehub.config import set_kaggle_api_token
+    except ImportError as exc:
+        raise KaggleValidationError(
+            "Kaggle account verification could not start because the "
+            "Kaggle packages are missing or incompatible.\n"
+            "Run the notebook's package setup and restart the runtime.\n"
+            f"Import error: {exc}"
+        ) from exc
 
-        # Explicitly validate the token supplied for this submission.
-        # This prevents cached notebook credentials from being used for the identity check.
+    try:
         set_kaggle_api_token(api_key)
-
         identity = whoami(verbose=False)
-
     except Exception as exc:
         raise KaggleValidationError(
             "Unable to verify the Kaggle account associated with "
             "the provided API credentials.\n"
-            "👉 Check that your Kaggle API token is valid."
+            "Check the Kaggle token, connection, and service availability. "
+            "See the underlying error for details."
         ) from exc
 
     authenticated_username = str(

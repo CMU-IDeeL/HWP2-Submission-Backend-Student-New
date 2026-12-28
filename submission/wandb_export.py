@@ -53,7 +53,7 @@ def export_wandb_runs(
     log.info("Authenticating with Weights & Biases…")
 
     try:
-        wandb.login(key=api_key)
+        # wandb.login(key=api_key)
         api = wandb.Api(api_key=api_key)
     except AuthenticationError as exc:
         raise WandBExportError(
